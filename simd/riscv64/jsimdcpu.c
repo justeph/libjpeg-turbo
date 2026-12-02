@@ -34,6 +34,13 @@
 #include <asm/hwprobe.h>
 #include <sys/syscall.h>
 #include <unistd.h>
+/* Some C libraries (for instance, musl prior to v1.2.6) do not define
+ * __NR_riscv_hwprobe, even though their syscall() function supports it.  The
+ * system call number is part of the Linux kernel ABI.
+ */
+#ifndef __NR_riscv_hwprobe
+#define __NR_riscv_hwprobe  258
+#endif
 #else
 #define COMPAT_HWCAP_ISA_V  (1 << ('V' - 'A'))
 #endif
